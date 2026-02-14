@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Someone Special ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#ff5f6d,#ffc371,#ff9a9e,#fad0c4);
+    background-size:400% 400%;
+    animation:gradient 12s ease infinite;
+    font-family:'Poppins',sans-serif;
+    overflow:hidden;
+}
+
+@keyframes gradient{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.card{
+    width:400px;
+    padding:50px;
+    text-align:center;
+    border-radius:30px;
+    backdrop-filter:blur(20px);
+    background:rgba(255,255,255,0.15);
+    box-shadow:0 25px 60px rgba(0,0,0,0.3);
+    color:white;
+}
+
+h1{
+    font-family:'Playfair Display',serif;
+    font-size:32px;
+    margin-bottom:20px;
+}
+
+.subtitle{
+    font-size:16px;
+    margin-bottom:25px;
+    min-height:40px;
+}
+
+.buttons{
+    position:relative;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+
+button{
+    padding:12px 28px;
+    border-radius:50px;
+    border:none;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+#yes{
+    background:white;
+    color:#ff5f6d;
+}
+
+#yes:hover{
+    transform:scale(1.1);
+}
+
+#no{
+    background:transparent;
+    border:2px solid white;
+    color:white;
+}
+
+.message{
+    margin-top:25px;
+    font-weight:600;
+    font-size:18px;
+    opacity:0;
+    transition:opacity .5s ease;
+}
+
+/* Floating Flowers */
+.flower{
+    position:absolute;
+    font-size:25px;
+    animation:float 10s linear infinite;
+}
+
+@keyframes float{
+    from{transform:translateY(100vh);opacity:1;}
+    to{transform:translateY(-10vh);opacity:0;}
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="card">
+    <h1>My Bauniii 🌹</h1>
+    <div class="subtitle" id="typeText"></div>
+
+    <div class="buttons" id="btnContainer">
+        <button id="yes">Yes, Always 💞</button>
+        <button id="no">No 🙈</button>
+    </div>
+
+    <div class="message" id="finalMsg">
+        You just made my world bloom forever 🌸💖
+    </div>
+</div>
+
+<script>
+// TYPEWRITER
+const text="Will you be my Valentine and make this day magical? 💖";
+let i=0;
+function typing(){
+    if(i<text.length){
+        document.getElementById("typeText").innerHTML+=text.charAt(i);
+        i++;
+        setTimeout(typing,50);
+    }
+}
+typing();
+
+const noBtn=document.getElementById("no");
+const btnContainer=document.getElementById("btnContainer");
+
+// MOVE NO BUTTON PROPERLY
+noBtn.addEventListener("mouseover",()=>{
+
+    // Make it absolute ONLY when moving
+    noBtn.style.position="absolute";
+
+    const containerRect=btnContainer.getBoundingClientRect();
+
+    const x=Math.random()*(containerRect.width-100);
+    const y=Math.random()*120;
+
+    noBtn.style.left=x+"px";
+    noBtn.style.top=y+"px";
+});
+
+// CONFETTI
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+let pieces=[];
+
+function Piece(){
+    this.x=Math.random()*canvas.width;
+    this.y=Math.random()*canvas.height-canvas.height;
+    this.size=Math.random()*8+4;
+    this.speed=Math.random()*3+2;
+    this.color=`hsl(${Math.random()*360},100%,70%)`;
+}
+
+function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach((p,index)=>{
+        ctx.fillStyle=p.color;
+        ctx.fillRect(p.x,p.y,p.size,p.size);
+        p.y+=p.speed;
+        if(p.y>canvas.height)pieces.splice(index,1);
+    });
+    requestAnimationFrame(draw);
+}
+draw();
+
+// YES BUTTON
+document.getElementById("yes").addEventListener("click",()=>{
+    noBtn.remove(); // completely remove it
+    document.getElementById("finalMsg").style.opacity="1";
+
+    for(let i=0;i<150;i++){
+        pieces.push(new Piece());
+    }
+});
+
+// FLOWERS
+function createFlower(){
+    const flower=document.createElement("div");
+    flower.classList.add("flower");
+    flower.innerHTML="🌹";
+    flower.style.left=Math.random()*100+"vw";
+    flower.style.fontSize=Math.random()*20+20+"px";
+    flower.style.animationDuration=Math.random()*5+5+"s";
+    document.body.appendChild(flower);
+    setTimeout(()=>flower.remove(),10000);
+}
+setInterval(createFlower,600);
+</script>
+
+</body>
+</html>
